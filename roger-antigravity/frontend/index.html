@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roger // Antigravity AI Space Companion</title>
+  <!-- SEO & Styling meta -->
+  <meta name="description" content="Meet Roger, your deeply knowledgeable, warm, and thorough AI companion orbiting in zero gravity. Explore code, cosmic queries, and science in a stunning deep-space floating interface.">
+  
+  <!-- Google Fonts: Orbitron for Sci-Fi elements, Inter for UI readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Background Space Canvas for floating stars, space dust, and nebulas -->
+  <canvas id="space-canvas"></canvas>
+  <div class="nebula-overlay"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Top Mobile Navbar -->
+    <header class="mobile-header">
+      <button class="icon-btn" id="mobile-toggle" aria-label="Toggle Sidebar">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-sub">ORBITAL</span>
+        <span class="brand-main">ROGER</span>
+      </div>
+      <button class="icon-btn" id="mobile-settings-toggle" aria-label="Toggle Settings">
+        <i data-lucide="settings"></i>
+      </button>
+    </header>
+
+    <!-- Sidebar (Left Panel) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="logo-wrapper">
+            <!-- Holographic Emblem -->
+            <div class="hologram-emblem" id="hologram">
+              <svg viewBox="0 0 100 100" class="hologram-svg">
+                <circle cx="50" cy="50" r="42" stroke="url(#cyan-grad)" stroke-width="2" fill="none" stroke-dasharray="10 10 30 10" class="emblem-ring-outer"></circle>
+                <circle cx="50" cy="50" r="30" stroke="url(#blue-grad)" stroke-width="1.5" fill="none" stroke-dasharray="5 5" class="emblem-ring-inner"></circle>
+                <polygon points="50,22 75,65 25,65" stroke="url(#gold-grad)" stroke-width="2.5" fill="none" class="emblem-triangle"></polygon>
+                <circle cx="50" cy="49" r="6" fill="#ffe259" class="emblem-core"></circle>
+                <!-- SVG Gradients -->
+                <defs>
+                  <linearGradient id="cyan-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f2fe" />
+                    <stop offset="100%" stop-color="#4facfe" />
+                  </linearGradient>
+                  <linearGradient id="blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4facfe" />
+                    <stop offset="100%" stop-color="#bd00ff" />
+                  </linearGradient>
+                  <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe259" />
+                    <stop offset="100%" stop-color="#ff7b00" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="hologram-beam"></div>
+            </div>
+          </div>
+          <div class="brand-text">
+            <h2>ROGER</h2>
+            <span>SYSTEM TELEMETRY v1.0</span>
+          </div>
+        </div>
+        <button class="close-sidebar-btn" id="close-sidebar" aria-label="Close Sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Action Button -->
+      <button class="new-chat-btn" id="new-chat">
+        <i data-lucide="plus"></i>
+        <span>Launch New Chat</span>
+      </button>
+
+      <!-- Chat History List -->
+      <div class="history-container">
+        <div class="history-title">ACTIVE ORBITS (HISTORY)</div>
+        <div class="history-list" id="history-list">
+          <!-- Dynamically populated floating history items -->
+          <div class="history-empty" id="history-empty">
+            <i data-lucide="compass" class="drift-icon"></i>
+            <p>No active logs in local storage.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="settings-btn" id="settings-trigger">
+          <i data-lucide="key"></i>
+          <span>Configure API Key</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="chat-main">
+      <!-- Top header bar for desktop -->
+      <header class="chat-header">
+        <div class="chat-title-area">
+          <h1 id="active-chat-title">Zero-Gravity Orbit</h1>
+          <span class="status-indicator">
+            <span class="pulse-dot"></span>
+            <span class="status-text">SYSTEMS ONLINE</span>
+          </span>
+        </div>
+        <div class="chat-actions">
+          <button class="header-btn" id="delete-current-chat" title="Purge Current Log" aria-label="Purge Current Log">
+            <i data-lucide="trash-2"></i>
+          </button>
+          <button class="header-btn" id="desktop-settings-trigger" title="Settings" aria-label="Settings">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Viewport -->
+      <div class="chat-viewport" id="chat-viewport">
+        <!-- Floating Welcome Hero -->
+        <div class="welcome-container" id="welcome-container">
+          <div class="welcome-badge">SYSTEMS BOOT SEQUENCE COMPLETED</div>
+          <h2 class="welcome-title">I am Roger</h2>
+          <p class="welcome-description">
+            Your telemetry companion floating in the silence of deep space. Ask me to draft complex algorithms, explain cosmological theories, or navigate code bases. My core engine is tuned to details.
+          </p>
+          
+          <div class="suggestions-grid">
+            <div class="suggestion-card" data-prompt="Explain quantum entanglement using a simple deep-space analogy.">
+              <div class="card-glow"></div>
+              <i data-lucide="rocket"></i>
+              <h4>Quantum Physics</h4>
+              <p>Explain quantum entanglement using a space analogy.</p>
+            </div>
+            <div class="suggestion-card" data-prompt="Write a Node.js server script to stream files securely with progress tracking.">
+              <div class="card-glow"></div>
+              <i data-lucide="code"></i>
+              <h4>Code Architecture</h4>
+              <p>Write a secure Node.js file streaming script.</p>
+            </div>
+            <div class="suggestion-card" data-prompt="Write a sci-fi micro-story about a lone repair satellite that gains self-awareness at the edge of the Kuiper belt.">
+              <div class="card-glow"></div>
+              <i data-lucide="sparkles"></i>
+              <h4>Creative Writing</h4>
+              <p>Write a story about a sentient Kuiper Belt satellite.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat messages will float in here -->
+        <div class="messages-container" id="messages-container"></div>
+
+        <!-- Thinking Floating Indicator -->
+        <div class="thinking-bubble" id="thinking-indicator" style="display: none;">
+          <div class="thinking-emoji">🤔</div>
+          <div class="thinking-text">
+            <span>Roger is calculating trajectory</span>
+            <span class="thinking-dots">
+              <span>.</span><span>.</span><span>.</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Input Console -->
+      <div class="input-container">
+        <form class="input-form" id="chat-form">
+          <div class="textarea-wrapper">
+            <textarea 
+              id="chat-input" 
+              rows="1" 
+              placeholder="Transmit coordinates or queries to Roger..." 
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="send-btn" id="send-button" aria-label="Transmit Message">
+            <i data-lucide="send"></i>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Overlay settings panels (Glassmorphism modal) -->
+    <div class="modal-overlay" id="settings-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>
+            <i data-lucide="sliders"></i>
+            Telemetry Configuration
+          </h3>
+          <button class="icon-btn modal-close" id="settings-close" aria-label="Close Settings">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-group">
+            <label for="api-key-input">
+              <i data-lucide="key"></i>
+              Groq API Key
+            </label>
+            <input 
+              type="password" 
+              id="api-key-input" 
+              placeholder="gsk_..." 
+              autocomplete="off"
+            >
+            <p class="settings-help">
+              Stored locally on your browser. Overrides server-side <code>.env</code> file if provided. Transmission goes directly via the Node.js backend proxy.
+            </p>
+          </div>
+
+          <div class="settings-group">
+            <label for="model-select">
+              <i data-lucide="cpu"></i>
+              Model Core Select
+            </label>
+            <select id="model-select">
+              <option value="llama-3.3-70b-versatile">Llama 3.3 70B (Default, Smart & Fast)</option>
+              <option value="mixtral-8x7b-32768">Mixtral 8x7B (Large context reasoning)</option>
+              <option value="gemma2-9b-it">Gemma 2 9B (Efficient processing)</option>
+              <option value="llama-3.1-8b-instant">Llama 3.1 8B Instant (Ultra-Fast)</option>
+            </select>
+          </div>
+          
+          <div class="settings-group">
+            <label>
+              <i data-lucide="activity"></i>
+              Local Environment Telemetry
+            </label>
+            <div class="telemetry-values">
+              <div class="telemetry-item">
+                <span class="label">API Key Origin:</span>
+                <span class="value" id="key-origin-indicator">Detecting...</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="label">Local Logs:</span>
+                <span class="value" id="saved-chats-count">0 active orbits</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="settings-clear-key">Clear Key</button>
+          <button class="btn btn-primary" id="settings-save">Apply Configuration</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- App Logic File -->
+  <script src="js/app.js"></script>
+</body>
+</html>
